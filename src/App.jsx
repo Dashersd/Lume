@@ -3,6 +3,7 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Menu as MenuIcon, X } from 'lucide-react';
+import LumeLogo from './assets/icons/Lume cafe.png';
 
 import Hero from './components/Hero';
 import Atmosphere from './components/Atmosphere';
@@ -78,8 +79,7 @@ export default function App() {
       >
         {/* Brand Logo */}
         <a href="#hero" className="flex items-center gap-2">
-          <span className="text-xl font-bold tracking-widest text-gold font-display">LUMÉ</span>
-          <div className="w-1.5 h-1.5 rounded-full bg-gold" />
+          <img src={LumeLogo} alt="Lumé Café Logo" className="h-6 object-contain" />
         </a>
 
         {/* Desktop Links */}

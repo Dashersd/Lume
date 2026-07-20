@@ -1,5 +1,5 @@
 import React from 'react';
-
+import LumeLogo from '../assets/icons/Lume cafe.png';
 export default function Footer() {
   return (
     <footer className="w-full bg-black text-beige/55 py-12 px-4 md:px-8 border-t border-beige/10">
@@ -8,8 +8,7 @@ export default function Footer() {
         {/* Brand */}
         <div className="flex flex-col items-center md:items-start gap-1">
           <div className="flex items-center gap-2">
-            <span className="text-xl font-bold tracking-widest text-gold font-display">LUMÉ CAFÉ</span>
-            <div className="w-1.5 h-1.5 rounded-full bg-gold" />
+            <img src={LumeLogo} alt="Lumé Café Logo" className="h-8 object-contain" />
           </div>
           <p className="text-[10px] tracking-wider uppercase font-light mt-1">
             Where Every Cup Shines.
