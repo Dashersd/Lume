@@ -1,12 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import heroImage from '../assets/images/hero_coffee_cup.png';
+import bgImage from '../assets/images/Back 2.png';
 
 export default function Hero() {
   return (
     <section 
       id="hero" 
-      className="relative w-full h-screen bg-black flex flex-col justify-center items-center overflow-hidden px-4 md:px-8"
+      className="relative w-full h-screen flex flex-col justify-center items-center overflow-hidden px-4 md:px-8 bg-cover bg-center bg-no-repeat"
+      style={{ backgroundImage: `url(${bgImage})` }}
     >
       {/* Cinematic Spotlight Backdrop */}
       <motion.div 
@@ -17,7 +18,7 @@ export default function Hero() {
       />
 
       {/* Centerpiece: Coffee Cup & Spotlight Reveal */}
-      <div className="relative flex flex-col justify-center items-center z-10 w-full max-w-4xl mx-auto my-auto">
+      <div className="relative flex flex-col justify-center items-start z-10 w-full max-w-2xl mr-auto ml-4 md:ml-12 lg:ml-24 my-auto">
         
         {/* Soft Spotlight Ray Element */}
         <motion.div
@@ -27,38 +28,9 @@ export default function Hero() {
           className="absolute top-[-200px] w-[1px] bg-gradient-to-b from-white via-gold/40 to-transparent blur-[4px] pointer-events-none"
         />
 
-        {/* Coffee Cup Container */}
-        <motion.div
-          initial={{ opacity: 0, y: 20, filter: "brightness(0)" }}
-          animate={{ opacity: 1, y: 0, filter: "brightness(1)" }}
-          transition={{ duration: 2.0, ease: "easeOut" }}
-          className="relative max-w-xs md:max-w-md w-full flex justify-center items-center"
-        >
-          {/* Subtle animated steam rising from the cup */}
-          <div className="absolute top-[-40px] left-1/2 -translate-x-1/2 w-28 h-28 pointer-events-none">
-            <svg viewBox="0 0 100 100" className="w-full h-full">
-              <path className="steam-line-1" d="M40 70 Q 30 50, 45 35 T 35 10" fill="none" stroke="rgba(220,199,161,0.25)" strokeWidth="2.5" strokeLinecap="round" />
-              <path className="steam-line-2" d="M50 75 Q 60 55, 45 40 T 55 15" fill="none" stroke="rgba(220,199,161,0.35)" strokeWidth="3" strokeLinecap="round" />
-              <path className="steam-line-3" d="M60 70 Q 50 48, 65 33 T 55 8" fill="none" stroke="rgba(220,199,161,0.2)" strokeWidth="2.5" strokeLinecap="round" />
-            </svg>
-          </div>
-
-          {/* Coffee cup generated image - size optimized to prevent overflow */}
-          <motion.img
-            src={heroImage}
-            alt="Lumé Specialty Coffee"
-            className="w-auto h-auto max-h-[30vh] md:max-h-[42vh] object-contain pointer-events-none drop-shadow-[0_15px_50px_rgba(201,162,39,0.2)]"
-            initial={{ scale: 0.95 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: 3, ease: "easeOut" }}
-          />
-
-          {/* Golden glow light source behind the cup */}
-          <div className="absolute inset-0 bg-radial-gradient from-gold/10 to-transparent blur-3xl pointer-events-none rounded-full w-2/3 h-2/3 mx-auto my-auto -z-10" />
-        </motion.div>
 
         {/* Brand Tagline */}
-        <div className="text-center mt-4 md:mt-6">
+        <div className="text-left mt-4 md:mt-6">
           <motion.h2
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -75,6 +47,35 @@ export default function Hero() {
           >
             Where Every Cup <span className="text-gold">Shines</span>.
           </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.8, delay: 2.1, ease: "easeOut" }}
+            className="text-beige/80 text-sm md:text-base lg:text-lg mt-6 max-w-xl leading-relaxed"
+          >
+            Experience premium specialty coffee in an environment designed for digital nomads, creatives, and coffee enthusiasts alike.
+          </motion.p>
+          
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.8, delay: 2.4, ease: "easeOut" }}
+            className="flex flex-wrap items-center gap-4 mt-8"
+          >
+            <a 
+              href="#menu" 
+              className="px-8 py-3.5 rounded-full bg-gold text-espresso text-sm font-bold tracking-widest hover:bg-white transition-colors duration-300"
+            >
+              VIEW MENU
+            </a>
+            <a 
+              href="#workspace" 
+              className="px-8 py-3.5 rounded-full border border-gold text-gold text-sm font-bold tracking-widest hover:bg-gold hover:text-espresso transition-all duration-300"
+            >
+              WORKSPACE
+            </a>
+          </motion.div>
         </div>
       </div>
     </section>

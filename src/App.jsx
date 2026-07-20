@@ -50,6 +50,17 @@ export default function App() {
 
     window.addEventListener('scroll', handleScroll);
 
+    // Handle anchor link clicks for smooth scrolling via Lenis
+    const anchors = document.querySelectorAll('a[href^="#"]');
+    const handleAnchorClick = (e) => {
+      const target = e.currentTarget.getAttribute('href');
+      if (target && target.startsWith('#') && target.length > 1) {
+        e.preventDefault();
+        lenis.scrollTo(target, { offset: -80 });
+      }
+    };
+    anchors.forEach(anchor => anchor.addEventListener('click', handleAnchorClick));
+
     // 4. RAF Loop
     let rafId;
     function raf(time) {
@@ -60,6 +71,7 @@ export default function App() {
 
     // Clean up
     return () => {
+      anchors.forEach(anchor => anchor.removeEventListener('click', handleAnchorClick));
       window.removeEventListener('scroll', handleScroll);
       cancelAnimationFrame(rafId);
       lenis.destroy();
@@ -78,8 +90,10 @@ export default function App() {
         }`}
       >
         {/* Brand Logo */}
-        <a href="#hero" className="flex items-center gap-2">
-          <img src={LumeLogo} alt="Lumé Café Logo" className="h-6 object-contain" />
+        <a href="#hero" className="flex items-center gap-3">
+          <img src={LumeLogo} alt="Lumé Café Icon" className="h-10 md:h-12 object-contain scale-150 origin-right mr-2" />
+          <span className="text-xl font-bold tracking-widest text-gold font-display">LUMÉ</span>
+          <div className="w-1.5 h-1.5 rounded-full bg-gold" />
         </a>
 
         {/* Desktop Links */}
