@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Menu as MenuIcon, X } from 'lucide-react';
+import { List as MenuIcon, X } from '@phosphor-icons/react';
 import LumeLogo from './assets/icons/Lume cafe.png';
 
 import Hero from './components/Hero';

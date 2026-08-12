@@ -56,7 +56,7 @@ export default function Atmosphere() {
     <section 
       id="atmosphere" 
       ref={containerRef}
-      className="relative w-full min-h-screen bg-espresso overflow-hidden flex items-center justify-center py-20 px-4 md:px-8"
+      className="relative w-full min-h-screen bg-espresso overflow-hidden flex items-center justify-center py-16 md:py-20 px-4 md:px-8"
     >
       {/* Parallax Background Visual */}
       <div className="absolute inset-0 w-full h-full overflow-hidden">
@@ -83,34 +83,34 @@ export default function Atmosphere() {
       {/* Content Container */}
       <div 
         ref={textContentRef}
-        className="relative z-20 max-w-4xl w-full text-center glass-panel px-6 md:px-12 py-10 md:py-16 rounded-3xl border border-beige/10"
+        className="relative z-20 max-w-4xl w-full text-center glass-panel px-6 md:px-12 py-10 md:py-20 rounded-[2.5rem] border border-white/10 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.4)]"
       >
-        <span className="text-gold uppercase tracking-[0.3em] text-xs font-semibold block mb-4">
+        <span className="text-gold uppercase tracking-[0.35em] text-xs font-semibold block mb-6">
           The Atmosphere
         </span>
-        <h2 className="text-3xl md:text-5xl font-extrabold text-white tracking-wide mb-6 uppercase font-display leading-tight">
-          Crafting a Sanctuary <br/>
-          <span className="text-gold font-light">for the Senses</span>
+        <h2 className="text-3xl md:text-6xl font-extrabold text-white tracking-tighter mb-8 uppercase leading-[1.1] md:leading-none">
+          Crafting a Sanctuary <br className="hidden md:block" />
+          <span className="text-gold font-light">for the Senses.</span>
         </h2>
-        <p className="text-beige text-base md:text-lg leading-relaxed font-light max-w-2xl mx-auto mb-8">
+        <p className="text-beige text-sm md:text-lg leading-relaxed font-light max-w-[55ch] mx-auto mb-12">
           At Lumé, we believe café environment is as essential as the roast. Our space combines 
           warm, minimalist architecture with rich natural textures, curated acoustics, and soft 
           golden lighting designed to nurture creativity, conversation, and quiet moments.
         </p>
 
         {/* Live Indicator Stats */}
-        <div className="grid grid-cols-3 gap-4 border-t border-beige/15 pt-8 max-w-xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-beige/10 pt-10 max-w-2xl mx-auto">
           <div className="text-center">
-            <div className="text-gold text-2xl md:text-3xl font-bold font-display">24°C</div>
-            <div className="text-beige/65 text-xs tracking-wider uppercase mt-1">Perfect Warmth</div>
+            <div className="text-gold text-4xl md:text-5xl font-extrabold tracking-tighter">24°C</div>
+            <div className="text-beige/65 text-xs tracking-[0.2em] uppercase mt-3">Perfect Warmth</div>
           </div>
-          <div className="text-center border-x border-beige/15">
-            <div className="text-gold text-2xl md:text-3xl font-bold font-display">Acoustic</div>
-            <div className="text-beige/65 text-xs tracking-wider uppercase mt-1">Calm Vibe</div>
+          <div className="text-center md:border-x border-beige/10">
+            <div className="text-gold text-4xl md:text-5xl font-extrabold tracking-tighter">42db</div>
+            <div className="text-beige/65 text-xs tracking-[0.2em] uppercase mt-3">Acoustic Calm</div>
           </div>
           <div className="text-center">
-            <div className="text-gold text-2xl md:text-3xl font-bold font-display">Organic</div>
-            <div className="text-beige/65 text-xs tracking-wider uppercase mt-1">Materials</div>
+            <div className="text-gold text-4xl md:text-5xl font-extrabold tracking-tighter">100%</div>
+            <div className="text-beige/65 text-xs tracking-[0.2em] uppercase mt-3">Organic</div>
           </div>
         </div>
       </div>

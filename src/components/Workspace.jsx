@@ -1,14 +1,14 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Wifi, Plug, Laptop, VolumeX } from 'lucide-react';
+import { WifiHigh, Plug, Laptop, SpeakerSlash } from '@phosphor-icons/react';
 import workspaceImage from '../assets/images/workspace_vibe.png';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const FEATURES = [
   {
-    icon: Wifi,
+    icon: WifiHigh,
     title: 'Gigabit Fiber Internet',
     desc: 'Uncompromising high-speed internet with full café coverage, optimized for seamless video calls, coding, and remote file transfers.',
   },
@@ -18,7 +18,7 @@ const FEATURES = [
     desc: 'Power outlets integrated at every single seat. Charge your laptop, phone, and tablet without hunt-and-seek frustration.',
   },
   {
-    icon: VolumeX,
+    icon: SpeakerSlash,
     title: 'Acoustic Calm Zones',
     desc: 'Dedicated sound-dampened quiet spaces and soft instrumental background audio to help you drop into high-focus flow states.',
   },
