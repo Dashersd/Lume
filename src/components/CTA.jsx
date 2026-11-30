@@ -1,99 +1,212 @@
-import React, { useEffect } from 'react';
-import { motion } from 'framer-motion';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Clock, MapPin, Phone } from '@phosphor-icons/react';
-
-gsap.registerPlugin(ScrollTrigger);
+import React, { useRef, useState } from 'react';
+import { BagSimple, CalendarCheck, Check, Clock, Copy, MapPin, Phone } from '@phosphor-icons/react';
+import { CAFE_INFO } from '../data/cafeData';
+import { useCafe } from '../context/useCafe';
+import { gsap, prefersReducedMotion, useGSAP } from '../lib/gsap';
+import DoubleBezelCard from './ui/DoubleBezelCard';
+import MagneticButton from './ui/MagneticButton';
 
 export default function CTA() {
-  useEffect(() => {
-    gsap.fromTo(".cta-content",
-      { opacity: 0, scale: 0.95, y: 30 },
-      {
-        opacity: 1,
-        scale: 1,
-        y: 0,
-        duration: 1.2,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: "#cta",
-          start: "top 80%",
-          toggleActions: "play none none reverse",
-        }
+  const sectionRef = useRef(null);
+  const watermarkRef = useRef(null);
+  const cardWrapRef = useRef(null);
+  const [copied, setCopied] = useState(false);
+
+  const { openReservation, setIsTrayOpen, showToast } = useCafe();
+
+  useGSAP(
+    () => {
+      if (prefersReducedMotion()) return;
+
+      // 1. Scrubbed architectural watermark parallax
+      if (watermarkRef.current) {
+        gsap.fromTo(
+          watermarkRef.current,
+          { yPercent: -16 },
+          {
+            yPercent: 16,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.7,
+            },
+          }
+        );
       }
-    );
-  }, []);
+
+      // 2. Scrubbed Double-Bezel sanctuary lift on arrival
+      if (cardWrapRef.current) {
+        gsap.fromTo(
+          cardWrapRef.current,
+          { scale: 0.95, y: 36, opacity: 0.75 },
+          {
+            scale: 1,
+            y: 0,
+            opacity: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: cardWrapRef.current,
+              start: 'top 90%',
+              end: 'top 46%',
+              scrub: 0.6,
+            },
+          }
+        );
+      }
+    },
+    { scope: sectionRef }
+  );
+
+  const handleCopyAddress = async () => {
+    try {
+      await navigator.clipboard.writeText(CAFE_INFO.fullAddress);
+      setCopied(true);
+      showToast('Address copied to clipboard.');
+      window.setTimeout(() => setCopied(false), 2400);
+    } catch {
+      showToast('Address: 42 Golden Ray Boulevard, CA 90210.');
+    }
+  };
 
   return (
-    <section 
-      id="cta" 
-      className="relative w-full bg-espresso-dark text-cream py-24 px-4 md:px-8 flex flex-col items-center justify-center overflow-hidden"
+    <section
+      id="cta"
+      ref={sectionRef}
+      className="relative w-full overflow-hidden bg-espresso-mid py-28 md:py-36"
     >
-      {/* Decorative large logo outline in background */}
-      <div className="absolute text-[12vw] font-black text-espresso select-none pointer-events-none opacity-40 font-display tracking-widest leading-none z-0">
-        LUMÉ
+      {/* Subtle Architectural Watermark in Warm Espresso Tone (Zero Black) */}
+      <div
+        ref={watermarkRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center select-none will-change-transform"
+      >
+        <span className="font-display text-[22vw] font-bold tracking-[0.12em] text-espresso/55 leading-none">
+          LUMÉ
+        </span>
       </div>
 
-      {/* Spotlight ray */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-gold/10 blur-3xl pointer-events-none rounded-full" />
+      {/* Warm Golden Ambient Halo */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-1/2 h-80 w-[40rem] -translate-x-1/2 rounded-full bg-gold/12 blur-3xl"
+      />
 
-      {/* Main glass box content */}
-      <div className="cta-content relative z-10 max-w-4xl w-full text-center glass-panel p-6 md:p-16 rounded-[2.5rem] flex flex-col items-center justify-center shadow-[0_20px_40px_-15px_rgba(0,0,0,0.3)]">
-        
-        <span className="text-gold uppercase tracking-[0.35em] text-xs font-semibold block mb-6">
-          Visit Us Today
-        </span>
-        <h2 className="text-3xl md:text-6xl font-extrabold text-white tracking-tighter mb-8 uppercase max-w-2xl leading-[1.1] md:leading-none">
-          Where Coffee Meets <br/>
-          <span className="text-gold">Inspiration.</span>
-        </h2>
-        <p className="text-beige/80 text-base md:text-lg leading-relaxed font-light max-w-[50ch] mb-12">
-          Step out of the rush and join us for your next project, study session, or coffee appreciation. We are open every day.
-        </p>
+      <div
+        ref={cardWrapRef}
+        className="relative z-10 mx-auto w-full max-w-5xl px-4 will-change-transform sm:px-6 md:px-10"
+      >
+        <DoubleBezelCard innerClassName="bg-espresso-dark/94 px-6 py-12 text-center sm:px-12 sm:py-16 md:px-16 md:py-20">
+          <h2 className="mx-auto max-w-2xl font-display text-4xl font-semibold leading-[1.08] tracking-[-0.02em] text-cream sm:text-5xl md:text-6xl">
+            Where Coffee Meets{' '}
+            <em className="inline-block pb-1 font-normal italic leading-[1.12] text-gold-light">
+              Quiet Focus.
+            </em>
+          </h2>
 
-        {/* High-end CTA button */}
-        <motion.a
-          href="#menu"
-          whileHover={{ scale: 0.98, y: -2 }}
-          whileTap={{ scale: 0.95 }}
-          className="px-10 py-5 rounded-full bg-gold text-espresso uppercase tracking-widest font-bold text-sm shadow-[0_10px_30px_-10px_rgba(201,162,39,0.5)] hover:bg-white transition-colors duration-300 mb-16"
-        >
-          Explore Full Menu
-        </motion.a>
+          <p className="mx-auto mt-5 max-w-[48ch] text-base leading-relaxed text-beige">
+            Step away from the street rush for your next sprint, reading morning, or unhurried
+            espresso tasting. Doors open daily at seven.
+          </p>
 
-        {/* Cafe Information Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-3xl border-t border-beige/15 pt-8 text-left text-xs md:text-sm font-light text-beige/80">
-          
-          <div className="flex gap-3 items-start">
-            <MapPin className="w-5 h-5 text-gold flex-shrink-0 mt-0.5" />
-            <div>
-              <h4 className="font-bold text-white uppercase tracking-wider mb-1 font-sans">Location</h4>
-              <p>42 Golden Ray Boulevard,</p>
-              <p>Aesthetic District, CA 90210</p>
-            </div>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <MagneticButton
+              variant="primary"
+              icon={CalendarCheck}
+              onClick={() => openReservation('day-pass')}
+            >
+              Reserve a Table
+            </MagneticButton>
+
+            <MagneticButton
+              variant="secondary"
+              icon={BagSimple}
+              onClick={() => setIsTrayOpen(true)}
+            >
+              Open Tasting Tray
+            </MagneticButton>
           </div>
 
-          <div className="flex gap-3 items-start border-y md:border-y-0 md:border-x border-beige/15 py-4 md:py-0 md:px-6">
-            <Clock className="w-5 h-5 text-gold flex-shrink-0 mt-0.5" />
-            <div>
-              <h4 className="font-bold text-white uppercase tracking-wider mb-1 font-sans">Hours</h4>
-              <p>Mon - Fri: 7:00 AM - 8:00 PM</p>
-              <p>Sat - Sun: 8:00 AM - 9:00 PM</p>
+          {/* 3-Column Venue Details */}
+          <div className="mt-14 grid grid-cols-1 gap-8 border-t border-beige/14 pt-10 text-left md:grid-cols-3">
+            <div className="flex items-start gap-3.5">
+              <MapPin
+                weight="light"
+                className="mt-0.5 h-5 w-5 shrink-0 text-gold-light"
+                aria-hidden="true"
+              />
+              <div>
+                <h3 className="font-sans text-sm font-semibold text-cream">
+                  Location
+                </h3>
+                <p className="mt-2 text-sm text-beige">{CAFE_INFO.addressLine1}</p>
+                <p className="text-sm text-beige">{CAFE_INFO.addressLine2}</p>
+                <button
+                  type="button"
+                  onClick={handleCopyAddress}
+                  className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-medium text-gold-light transition-colors hover:text-cream cursor-pointer"
+                >
+                  {copied ? (
+                    <>
+                      <Check weight="bold" className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Address copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy weight="regular" className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Copy address</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3.5 border-y border-beige/12 py-6 md:border-x md:border-y-0 md:px-6 md:py-0">
+              <Clock
+                weight="light"
+                className="mt-0.5 h-5 w-5 shrink-0 text-gold-light"
+                aria-hidden="true"
+              />
+              <div>
+                <h3 className="font-sans text-sm font-semibold text-cream">
+                  Hours
+                </h3>
+                <p className="mt-2 font-mono text-xs leading-relaxed text-beige tabular-nums">
+                  {CAFE_INFO.weekdayHours}
+                </p>
+                <p className="mt-1 font-mono text-xs leading-relaxed text-beige tabular-nums">
+                  {CAFE_INFO.weekendHours}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3.5 md:pl-2">
+              <Phone
+                weight="light"
+                className="mt-0.5 h-5 w-5 shrink-0 text-gold-light"
+                aria-hidden="true"
+              />
+              <div>
+                <h3 className="font-sans text-sm font-semibold text-cream">
+                  Contact
+                </h3>
+                <a
+                  href={`mailto:${CAFE_INFO.email}`}
+                  className="mt-2 block text-sm text-beige transition-colors hover:text-gold-light"
+                >
+                  {CAFE_INFO.email}
+                </a>
+                <a
+                  href="tel:+14158392041"
+                  className="mt-1 block font-mono text-xs text-beige tabular-nums transition-colors hover:text-gold-light"
+                >
+                  {CAFE_INFO.phone}
+                </a>
+              </div>
             </div>
           </div>
-
-          <div className="flex gap-3 items-start md:pl-3">
-            <Phone className="w-5 h-5 text-gold flex-shrink-0 mt-0.5" />
-            <div>
-              <h4 className="font-bold text-white uppercase tracking-wider mb-1 font-sans">Contact</h4>
-              <p>hello@lumecafe.com</p>
-              <p>+1 (415) 839-2041</p>
-            </div>
-          </div>
-
-        </div>
-
+        </DoubleBezelCard>
       </div>
     </section>
   );

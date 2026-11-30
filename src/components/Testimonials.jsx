@@ -1,117 +1,210 @@
-import React, { useEffect } from 'react';
-import { motion } from 'framer-motion';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Star } from '@phosphor-icons/react';
-
-gsap.registerPlugin(ScrollTrigger);
-
-const REVIEWS = [
-  {
-    name: 'Elena Rostova',
-    role: 'Freelance UI/UX Designer',
-    quote: 'Finding a café with consistent gigabit fiber and ample outlets is rare. Finding one with coffee this exquisite is a miracle. Lumé is my daily office.',
-    stars: 5,
-  },
-  {
-    name: 'Marcus Chen',
-    role: 'Graduate Student at State University',
-    quote: 'The acoustic calm zones are exactly what I need for exam study. The ambient audio is low-volume and soothing, and the espresso blend keeps me going.',
-    stars: 5,
-  },
-  {
-    name: 'Sarah Jenkins',
-    role: 'Specialty Coffee Consultant',
-    quote: 'Their Gold Velvet Latte is a masterpiece, but it’s their Ethiopian Yirgacheffe cold drip that proves their roasting expertise. Highly recommended.',
-    stars: 5,
-  }
-];
+import React, { useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, Quotes, Star } from '@phosphor-icons/react';
+import { REVIEWS } from '../data/cafeData';
+import { gsap, prefersReducedMotion, useGSAP } from '../lib/gsap';
+import DoubleBezelCard from './ui/DoubleBezelCard';
 
 export default function Testimonials() {
-  useEffect(() => {
-    gsap.fromTo(".testimonial-item",
-      { opacity: 0, x: -30 },
-      {
-        opacity: 1,
-        x: 0,
-        duration: 1.2,
-        stagger: 0.15,
-        ease: "power2.out",
+  const sectionRef = useRef(null);
+  const spotlightRef = useRef(null);
+  const [featuredIndex, setFeaturedIndex] = useState(0);
+
+  const currentReview = REVIEWS[featuredIndex];
+
+  // 1. Scroll-triggered entrance for header and staggered editorial guest wall
+  useGSAP(
+    () => {
+      if (prefersReducedMotion()) return;
+
+      gsap.from('.testimonials-header', {
+        y: 26,
+        opacity: 0,
+        duration: 0.85,
+        ease: 'power3.out',
         scrollTrigger: {
-          trigger: ".testimonials-wrapper",
-          start: "top 80%",
-          toggleActions: "play none none reverse",
-        }
-      }
-    );
-  }, []);
+          trigger: '.testimonials-header',
+          start: 'top 84%',
+          once: true,
+        },
+      });
+
+      gsap.from('.review-wall-card', {
+        y: 30,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '.review-wall-grid',
+          start: 'top 84%',
+          once: true,
+        },
+      });
+    },
+    { scope: sectionRef }
+  );
+
+  // 2. GSAP quote spotlight crossfade on guest switch
+  useGSAP(
+    () => {
+      if (prefersReducedMotion() || !spotlightRef.current) return;
+
+      gsap.fromTo(
+        spotlightRef.current,
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }
+      );
+    },
+    { scope: sectionRef, dependencies: [featuredIndex] }
+  );
+
+  const handlePrev = () => {
+    setFeaturedIndex((prev) => (prev - 1 + REVIEWS.length) % REVIEWS.length);
+  };
+
+  const handleNext = () => {
+    setFeaturedIndex((prev) => (prev + 1) % REVIEWS.length);
+  };
 
   return (
-    <section 
-      id="testimonials" 
-      className="relative w-full bg-cream text-espresso py-20 md:py-32 px-4 md:px-12 flex flex-col items-center overflow-hidden"
+    <section
+      id="testimonials"
+      ref={sectionRef}
+      className="relative w-full overflow-hidden bg-espresso py-28 md:py-36"
     >
-      <div className="absolute top-0 right-0 w-1/3 h-full bg-cream-dark/50 pointer-events-none" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 60% 50% at 24% 30%, rgba(201, 162, 39, 0.08), transparent 64%), radial-gradient(ellipse 55% 45% at 85% 80%, rgba(47, 26, 25, 0.55), transparent 68%)',
+        }}
+      />
 
-      <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 relative z-10 testimonials-wrapper">
-        
-        {/* Sticky Header Section - Asymmetric Left */}
-        <div className="lg:col-span-5 flex flex-col items-start justify-center">
-          <div className="sticky top-32">
-            <span className="text-gold uppercase tracking-[0.35em] text-xs font-semibold block mb-6 flex items-center gap-3">
-              <span className="w-8 h-[1px] bg-gold block" />
-              Community Voices
-            </span>
-            <h2 className="text-3xl md:text-6xl font-extrabold tracking-tighter mb-8 uppercase text-espresso leading-[1.1] md:leading-none">
-              What They <br className="hidden md:block" /> 
-              <span className="text-gold">Say.</span>
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-10">
+        {/* Stacked Editorial Heading (No Eyebrow) */}
+        <div className="testimonials-header flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-4xl font-semibold leading-[1.08] tracking-[-0.02em] text-cream sm:text-5xl md:text-6xl">
+              Voices Around{' '}
+              <em className="inline-block pb-1 font-normal italic leading-[1.12] text-gold-light">
+                the Bar.
+              </em>
             </h2>
-            <p className="text-espresso-light text-base leading-relaxed max-w-[40ch] mb-8 font-light">
-              Don't just take our word for it. Discover how Lumé Café has transformed the remote work and coffee experience for our vibrant community of creators and professionals.
+            <p className="mt-4 max-w-[50ch] text-base leading-relaxed text-beige">
+              Designers, engineers, and specialty coffee regulars who make Lumé part of their
+              weekly rhythm.
             </p>
+          </div>
+
+          {/* Spotlight Controls */}
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous review"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-espresso-dark/85 text-cream ring-1 ring-beige/20 transition-all duration-300 hover:bg-gold hover:text-espresso-dark hover:ring-gold active:scale-[0.96] cursor-pointer"
+            >
+              <ArrowLeft weight="regular" className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next review"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-espresso-dark/85 text-cream ring-1 ring-beige/20 transition-all duration-300 hover:bg-gold hover:text-espresso-dark hover:ring-gold active:scale-[0.96] cursor-pointer"
+            >
+              <ArrowRight weight="regular" className="h-4 w-4" />
+            </button>
           </div>
         </div>
 
-        {/* Masonry/Asymmetric Right Section */}
-        <div className="lg:col-span-7 flex flex-col gap-8 md:gap-12">
-          {REVIEWS.map((review, idx) => (
-            <div
-              key={idx}
-              className={`testimonial-item bg-white p-6 md:p-12 rounded-[2rem] border border-espresso/5 flex flex-col justify-between transition-all duration-500 hover:shadow-[0_20px_40px_-15px_rgba(74,44,42,0.1)] hover:-translate-y-1 ${idx % 2 === 1 ? 'lg:ml-16' : 'lg:mr-16'}`}
-            >
-              <div>
-                {/* Star Rating */}
-                <div className="flex gap-1.5 mb-6">
-                  {[...Array(review.stars)].map((_, i) => (
-                    <Star key={i} weight="fill" className="w-5 h-5 text-gold" />
+        {/* Interactive Featured Spotlight Quote */}
+        <div className="mt-12">
+          <DoubleBezelCard innerClassName="bg-espresso-dark/94 p-7 sm:p-10 md:p-14">
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+              <div ref={spotlightRef} className="lg:col-span-9 will-change-transform">
+                <div className="flex items-center gap-1.5">
+                  {Array.from({ length: currentReview.stars }).map((_, idx) => (
+                    <Star
+                      key={idx}
+                      weight="fill"
+                      aria-hidden="true"
+                      className="h-4 w-4 text-gold-light"
+                    />
                   ))}
+                  <span className="ml-2 font-mono text-xs text-beige-dark">
+                    Usual order: {currentReview.favoriteOrder}
+                  </span>
                 </div>
 
-                {/* Quote */}
-                <p className="text-espresso/90 text-lg md:text-xl font-light leading-relaxed mb-10 tracking-tight">
-                  "{review.quote}"
-                </p>
+                <div className="mt-6 min-h-[120px] sm:min-h-[108px]">
+                  <blockquote className="font-display text-2xl font-medium leading-[1.3] text-cream sm:text-3xl md:text-[2.1rem]">
+                    &ldquo;{currentReview.quote}&rdquo;
+                  </blockquote>
+                </div>
+
+                <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+                  <span className="font-semibold text-cream">{currentReview.name}</span>
+                  <span className="text-beige-dark">-</span>
+                  <span className="text-gold-light">{currentReview.role}</span>
+                  <span className="text-beige-dark">at {currentReview.company}</span>
+                </div>
               </div>
 
-              {/* User Bio */}
-              <div className="border-t border-espresso/10 pt-6 flex items-center justify-between">
-                <div>
-                  <h4 className="text-sm md:text-base font-bold text-espresso tracking-wide uppercase">
-                    {review.name}
-                  </h4>
-                  <p className="text-xs text-gold mt-1 font-medium tracking-wide uppercase">
-                    {review.role}
-                  </p>
-                </div>
-                {/* Minimalist Quote Icon Accent */}
-                <div className="w-10 h-10 rounded-full border border-gold/20 flex items-center justify-center text-gold text-2xl font-serif leading-none italic">
-                  ”
+              <div className="hidden lg:col-span-3 lg:flex lg:justify-end">
+                <div className="flex h-24 w-24 items-center justify-center rounded-full bg-espresso-mid text-gold/75 ring-1 ring-beige/14">
+                  <Quotes weight="light" className="h-11 w-11" aria-hidden="true" />
                 </div>
               </div>
             </div>
-          ))}
+          </DoubleBezelCard>
         </div>
 
+        {/* Asymmetric Offset 2-Column Editorial Guest Grid */}
+        <div className="review-wall-grid mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+          {REVIEWS.map((review, idx) => {
+            const isSelected = idx === featuredIndex;
+            const isRightColumn = idx % 2 === 1;
+
+            return (
+              <button
+                key={review.id}
+                type="button"
+                onClick={() => setFeaturedIndex(idx)}
+                className={[
+                  'review-wall-card w-full text-left transition-transform duration-500 hover:-translate-y-1 cursor-pointer',
+                  isRightColumn ? 'md:translate-y-6' : '',
+                ].join(' ')}
+              >
+                <div
+                  className={[
+                    'h-full rounded-[1.75rem] p-6 sm:p-7 transition-all duration-400',
+                    isSelected
+                      ? 'bg-espresso-dark ring-1 ring-gold/55 shadow-roast-soft'
+                      : 'bg-espresso-mid/70 ring-1 ring-beige/14 hover:bg-espresso-dark/80 hover:ring-beige/28',
+                  ].join(' ')}
+                >
+                  <p className="text-sm leading-relaxed text-cream/92 sm:text-base">
+                    &ldquo;{review.quote}&rdquo;
+                  </p>
+
+                  <div className="mt-5 flex items-center justify-between gap-4 border-t border-beige/12 pt-4">
+                    <div>
+                      <div className="text-sm font-semibold text-cream">{review.name}</div>
+                      <div className="text-xs text-beige-dark">
+                        {review.role}, {review.company}
+                      </div>
+                    </div>
+                    <span className="font-mono text-[11px] text-gold-light">
+                      {review.favoriteOrder}
+                    </span>
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

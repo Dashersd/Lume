@@ -1,71 +1,133 @@
 @import "tailwindcss";
 
 @theme {
-  --color-espresso: #4A2C2A;
+  /* Lumé Café Signature Palette - Zero Black, Warm Espresso & Gold Family */
   --color-espresso-dark: #2F1A19;
+  --color-espresso-mid: #3B2220;
+  --color-espresso: #4A2C2A;
   --color-espresso-light: #5C3D3B;
+  --color-espresso-muted: #704E4B;
+
   --color-cream: #F8F4EC;
   --color-cream-dark: #EFEBE0;
   --color-beige: #DCC7A1;
   --color-beige-dark: #C9B28A;
+
   --color-gold: #C9A227;
   --color-gold-light: #DFBA49;
+
   --color-forest: #355E3B;
+  --color-forest-light: #4D8055;
 
-  --font-sans: 'Geist Sans', sans-serif;
-  --font-display: 'Geist Sans', sans-serif;
+  /* Typography Stack */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Geist Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
 
-  --animate-steam: steam 4s ease-in-out infinite;
-  --animate-sparkle: sparkle 6s ease-in-out infinite;
-  --animate-pulse-gold: pulse-gold 2s infinite;
+  /* Custom Motion Curves */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-haptic: cubic-bezier(0.32, 0.72, 0, 1);
 
-  @keyframes steam {
-    0%, 100% {
-      transform: translateY(0) scaleX(1) opacity(0.1);
-      filter: blur(2px);
-    }
-    50% {
-      transform: translateY(-20px) scaleX(1.1) opacity(0.4);
-      filter: blur(4px);
-    }
-  }
-
-  @keyframes sparkle {
-    0%, 100% {
+  /* Custom Keyframes (GPU-accelerated transform & opacity only) */
+  @keyframes steam-rise {
+    0% {
+      transform: translate3d(0, 12px, 0) scaleX(0.92);
       opacity: 0;
-      transform: translateY(0) scale(0.8) rotate(0deg);
     }
-    50% {
-      opacity: 0.6;
-      transform: translateY(-80px) scale(1.2) rotate(180deg);
+    35% {
+      opacity: 0.38;
+    }
+    70% {
+      opacity: 0.18;
+    }
+    100% {
+      transform: translate3d(6px, -44px, 0) scaleX(1.18);
+      opacity: 0;
     }
   }
 
-  @keyframes pulse-gold {
+  @keyframes ember-drift {
     0%, 100% {
-      box-shadow: 0 0 0 0 rgba(201, 162, 39, 0.4);
+      transform: translate3d(0, 0, 0) scale(0.85);
+      opacity: 0.15;
     }
     50% {
-      box-shadow: 0 0 20px 6px rgba(201, 162, 39, 0.6);
+      transform: translate3d(10px, -28px, 0) scale(1.15);
+      opacity: 0.55;
+    }
+  }
+
+  @keyframes skeleton-shimmer {
+    0% {
+      transform: translate3d(-100%, 0, 0);
+    }
+    100% {
+      transform: translate3d(100%, 0, 0);
     }
   }
 }
 
-/* Custom Base Styles */
+/* Systemic Z-Index Scale */
 :root {
+  --z-base: 1;
+  --z-sticky: 15;
+  --z-nav: 30;
+  --z-drawer: 40;
+  --z-modal: 50;
+  --z-grain: 60;
   scroll-behavior: auto;
+}
+
+/* Base Surface & Typography */
+html {
+  background-color: var(--color-espresso-dark);
+  color: var(--color-cream);
 }
 
 body {
   font-family: var(--font-sans);
   background-color: var(--color-espresso);
   color: var(--color-cream);
-  overflow-x: hidden;
+  overflow-x: clip;
   margin: 0;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1, h2, h3 {
   font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Accessible Skip-to-Content Link */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: var(--z-modal);
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background-color: var(--color-gold);
+  color: var(--color-espresso-dark);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: transform 240ms var(--ease-haptic), top 240ms var(--ease-haptic);
+}
+
+.skip-link:focus {
+  top: 16px;
+  outline: 2px solid var(--color-cream);
+  outline-offset: 3px;
+}
+
+/* Keyboard Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--color-gold-light);
+  outline-offset: 3px;
 }
 
 /* Lenis Smooth Scroll Configuration */
@@ -73,80 +135,126 @@ html.lenis, html.lenis body {
   height: auto;
 }
 
-.lenis-smooth {
+.lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
 
-.lenis-smooth [data-lenis-prevent] {
+.lenis.lenis-smooth [data-lenis-prevent] {
   overscroll-behavior: contain;
 }
 
-.lenis-stopped {
+.lenis.lenis-stopped {
   overflow: hidden;
 }
 
-.lenis-scrolling iframe {
+.lenis.lenis-scrolling iframe {
   pointer-events: none;
 }
 
-/* Custom Scrollbar */
+/* Warm Espresso Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--color-espresso-dark);
 }
+
 ::-webkit-scrollbar-thumb {
-  background: var(--color-gold);
-  border-radius: 4px;
+  background: var(--color-espresso-muted);
+  border-radius: 999px;
+  border: 2px solid var(--color-espresso-dark);
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-gold-light);
+  background: var(--color-gold);
 }
 
-/* Steam Animation Helper */
-.steam-line-1 {
-  animation: steam 5s ease-in-out infinite;
-}
-.steam-line-2 {
-  animation: steam 4s ease-in-out infinite;
-  animation-delay: 1.5s;
-}
-.steam-line-3 {
-  animation: steam 6s ease-in-out infinite;
-  animation-delay: 0.8s;
-}
-
-/* Sparkle Animations */
-.sparkle-slow {
-  animation: sparkle 8s ease-in-out infinite;
-}
-.sparkle-mid {
-  animation: sparkle 5s ease-in-out infinite;
-}
-.sparkle-fast {
-  animation: sparkle 3.5s ease-in-out infinite;
+/* Web Frosted-Glass Approximation (Fixed / Sticky Surfaces Only)
+ * Honest web approximation using backdrop-filter + warm espresso tint + specular cream edge.
+ * Zero black shadow values: all drop shadows use deep roasted espresso (#2F1A19).
+ */
+.glass-island {
+  background: linear-gradient(
+    135deg,
+    rgba(92, 61, 59, 0.72),
+    rgba(47, 26, 25, 0.84)
+  );
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border: 1px solid rgba(220, 199, 161, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(248, 244, 236, 0.14),
+    0 20px 44px -18px rgba(47, 26, 25, 0.65);
 }
 
-/* Parallax zoom effect wrapper */
-.parallax-container {
-  overflow: hidden;
-  position: relative;
+.glass-drawer {
+  background: linear-gradient(
+    180deg,
+    rgba(59, 34, 32, 0.96),
+    rgba(47, 26, 25, 0.98)
+  );
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-left: 1px solid rgba(220, 199, 161, 0.16);
+  box-shadow: -24px 0 60px -12px rgba(47, 26, 25, 0.72);
 }
 
-/* Custom Glassmorphism styles - Liquid Glass Refraction */
-.glass-panel {
-  background: rgba(47, 26, 25, 0.4);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 20px 40px -15px rgba(0,0,0,0.3);
+@media (prefers-reduced-transparency: reduce) {
+  .glass-island,
+  .glass-drawer {
+    background: var(--color-espresso-dark);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 
-.glass-panel-light {
-  background: rgba(248, 244, 236, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 20px 40px -15px rgba(0,0,0,0.1);
+/* Warm Espresso Elevation Shadows (Zero Black) */
+.shadow-roast {
+  box-shadow: 0 24px 54px -18px rgba(47, 26, 25, 0.62);
+}
+
+.shadow-roast-soft {
+  box-shadow: 0 16px 36px -14px rgba(47, 26, 25, 0.48);
+}
+
+.shadow-gold-glow {
+  box-shadow: 0 16px 34px -12px rgba(201, 162, 39, 0.34);
+}
+
+/* Vapor & Ember Motion Helpers */
+.steam-plume-1 {
+  animation: steam-rise 5.4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.steam-plume-2 {
+  animation: steam-rise 4.6s cubic-bezier(0.37, 0, 0.63, 1) 1.6s infinite;
+}
+
+.steam-plume-3 {
+  animation: steam-rise 6.2s cubic-bezier(0.37, 0, 0.63, 1) 0.8s infinite;
+}
+
+.ember-dot-slow {
+  animation: ember-drift 7.5s ease-in-out infinite;
+}
+
+.ember-dot-mid {
+  animation: ember-drift 5.5s ease-in-out 1.2s infinite;
+}
+
+/* Tabular Numbers Utility */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reduced Motion Guardrail */
+@media (prefers-reduced-motion: reduce) {
+  .steam-plume-1,
+  .steam-plume-2,
+  .steam-plume-3,
+  .ember-dot-slow,
+  .ember-dot-mid {
+    animation: none !important;
+  }
 }

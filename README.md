@@ -1,154 +1,54 @@
-# LUMÉ Café & Workspace ☕✨
+# LUMÉ Café & Workspace
 
-A cinematic, high-fidelity landing page for a premium boutique coffee lounge and modern remote work hub. Built using React, Vite, Tailwind CSS v4, Framer Motion, and GSAP ScrollTrigger for smooth, immersive animations and rich aesthetics.
+A redesigned, modular landing experience for Lumé Café, pairing small-batch specialty coffee and artisanal patisserie with an acoustically calm remote-work hub. Built with React 19, Vite 8, Tailwind CSS v4, Framer Motion, GSAP ScrollTrigger, Lenis, and Phosphor Icons.
 
----
+## Design System & Zero-Black Color Scheme
 
-## 🎨 Design Philosophy & Concept
+The entire site uses Lumé Café's warm roasted espresso, cream, beige, gold, and botanical forest palette with zero pure black (`#000000`) surfaces or shadows:
 
-LUMÉ Café represents a premium blend of two worlds: an artisanal third-wave coffee lounge and a high-productivity workspace tailored for digital nomads, developers, and creatives. 
+- **Espresso Dark**: `#2F1A19` (deep roast surfaces, footer, inner enclosures, tinted shadows)
+- **Espresso Mid**: `#3B2220` (workspace & venue tonal shifts)
+- **Espresso**: `#4A2C2A` (primary canvas)
+- **Espresso Light**: `#5C3D3B` (double-bezel outer shells & elevated highlights)
+- **Cream & Cream Dark**: `#F8F4EC` / `#EFEBE0` (primary ink and specular edges)
+- **Beige & Beige Dark**: `#DCC7A1` / `#C9B28A` (secondary copy and hairlines)
+- **Gold & Gold Light**: `#C9A227` / `#DFBA49` (signature accent and interactive focus states)
+- **Forest & Forest Light**: `#355E3B` / `#4D8055` (open-now and confirmation highlights)
 
-The website's design utilizes a **dark-luxe aesthetic** centered around espresso tones, cream accents, and soft gold highlights. It leverages **glassmorphism**, micro-animations, custom-designed steam effects, and inertia-based smooth scrolling to create an atmosphere of warmth, sophistication, and focus.
+### Self-Hosted Typography
 
----
+- **Display**: `Cormorant Garamond` (matching the Lumé emblem wordmark)
+- **Interface & Body**: `Geist Sans`
+- **Tabular Figures**: `Geist Mono`
 
-## 🚀 Key Features
+## Architecture & Engineering Highlights
 
-* **Cinematic Hero Landing (`Hero.jsx`)**: An immersive entry point featuring floating steam effects, subtle particle animations, and a call to action leading into the LUMÉ experience.
-* **Curated Digital Menu (`Menu.jsx`)**: An interactive, tab-filtered menu showcasing signature brews (like the *Gold Velvet Latte* and *Midnight Brew Cold Drip*) and artisanal desserts (like the *Pistachio Rose Tart* and *Espresso Tiramisu Dome*).
-* **Nomad Workspace Hub (`Workspace.jsx`)**: Displays premium remote work amenities (Gigabit Fiber Internet, power stations, acoustic calm zones, and ergonomic seating) alongside a smooth parallax image reveal.
-* **Ambient Atmosphere (`Atmosphere.jsx`)**: A visually descriptive layout highlighting the sensory details of the café—sound, lighting, and smell.
-* **Interactive Client Reviews (`Testimonials.jsx`)**: A premium carousel displaying genuine experiences and feedback from digital creators and coffee enthusiasts.
-* **Acoustically Guided Page Flow**: Uses **Lenis Smooth Scroll** synchronized with **GSAP ScrollTrigger** for a seamless, scroll-synchronized interactive parallax experience.
+- **GSAP-First Motion Choreography (`src/lib/gsap.js` + `@gsap/react`)**:
+  - **Scroll Progress Ribbon (`ScrollProgressRibbon.jsx`)**: Warm gold top hairline driven by `ScrollTrigger` (`scaleX` GPU transform).
+  - **Hero Entrance & Depth Parallax (`Hero.jsx`)**: Choreographed `gsap.timeline()` masked headline reveal, clip-path frame unveiling, and scrubbed exit parallax.
+  - **Pinned Horizontal Sensory Pan (`Atmosphere.jsx`)**: Word-by-word scrubbed manifesto paired with a desktop `gsap.matchMedia()` pinned horizontal track (`pin: true`, `scrub: 1`) and `containerAnimation` counter-parallax photography.
+  - **GSAP Flip Bento Menu (`Menu.jsx`)**: Physical `Flip.getState` / `Flip.from` bento reflow on category and search filtering, GSAP sliding category indicator, and automatic `ScrollTrigger.refresh()` synchronization.
+  - **Sticky-Stack Workspace Deck (`Workspace.jsx`)**: Staggered sticky amenity deck with scrubbed scale/depth compression and animated gold spine progress.
+  - **Scroll-Velocity Marquee (`RoastMarquee.jsx`)**: Infinite GSAP loop that accelerates and reverses cleanly with scroll velocity via `ScrollTrigger.getVelocity()`.
+- **Single-RAF Smooth Scroll (`src/hooks/useSmoothScroll.jsx`)**: Synchronizes Lenis with GSAP `ScrollTrigger` using `gsap.ticker` as the sole frame driver, refreshing triggers once self-hosted fonts finish layout.
+- **Observer-Driven Navigation (`src/hooks/useActiveSection.js`)**: Tracks active sections via `IntersectionObserver` with zero scroll event listeners, keeping Framer Motion cleanly isolated for floating drawers, modals, and magnetic button springs.
+- **Interactive Cafe Flows (`src/context/CafeContext.jsx`)**:
+  - **Tasting Notes Inspector (`TastingDetailModal.jsx`)**: Inspect bean origin, brew method, flavor notes, and customize drink temperature and milk choice.
+  - **Tasting Tray Pre-Order Drawer (`TastingTrayDrawer.jsx`)**: Quantity controls, empty-state barista pairing suggestions, pickup window selection, validated form fields, shimmer loading state, and bar pickup reference code.
+  - **Seat & Pass Reservation (`ReservationModal.jsx`)**: Book Day Sanctuary, Weekly Nomad, or Acoustic Focus Booth passes across seating zones with validated inputs and confirmation codes.
+- **Vendor Code Splitting (`vite.config.js`)**: Splits React, Framer Motion, GSAP/Lenis, and Phosphor Icons into separate cacheable chunks.
 
----
-
-## 🛠️ Technology Stack
-
-| Technology / Library | Purpose |
-| :--- | :--- |
-| **React 19** | Modern component-driven UI architecture. |
-| **Vite** | Fast, modern frontend build tool with Hot Module Replacement (HMR). |
-| **Tailwind CSS v4** | Next-generation utility-first CSS framework with native `@theme` integration. |
-| **GSAP & ScrollTrigger** | High-performance, frame-rate independent scroll-linked animations and parallax. |
-| **Lenis** | Smooth inertia-based scroll library for desktop and mobile performance. |
-| **Framer Motion** | Declarative micro-animations, hover effects, and spring-based transitions. |
-| **Lucide React** | Clean, minimalist vector icons representing brand details. |
-
----
-
-## 🎨 Visual Identity & Theme Config
-
-The design system is fully integrated into the Tailwind CSS v4 `@theme` configuration within `src/index.css`:
-
-### Color Palette
-* **Espresso Tones**: 
-  * Espresso: `#4A2C2A` (Main Background)
-  * Espresso Dark: `#2F1A19` (Sections & Cards)
-  * Espresso Light: `#5C3D3B` (Borders & Accents)
-* **Warm Accents**:
-  * Cream: `#F8F4EC` (Primary Text)
-  * Cream Dark: `#EFEBE0` (Secondary Text)
-  * Beige: `#DCC7A1` (Sub-headers & Borders)
-  * Gold: `#C9A227` (Highlights & Highlights)
-  * Gold Light: `#DFBA49` (Hover states)
-* **Special Accent**:
-  * Forest: `#355E3B` (Vibe highlighting)
-
-### Typography
-* **Primary Sans**: `Inter` (Sleek, legible body copy)
-* **Display Font**: `Poppins` (Bold, elegant headers)
-
-### Custom Keyframe Animations
-* `steam`: Animates coffee vapor scaling and fading upwards.
-* `sparkle`: Floats ambient light dots in the background.
-* `pulse-gold`: An interactive soft golden shadow pulse.
-
----
-
-## 📂 Project Directory Structure
+## Getting Started
 
 ```bash
-Lumé Café/
-├── public/                 # Static assets (Favicons, SVG sprite sheets)
-│   ├── favicon.svg
-│   └── icons.svg
-├── src/
-│   ├── assets/             # Local images & illustrations
-│   │   ├── images/
-│   │   │   ├── cafe_ambiance.png
-│   │   │   ├── hero_coffee_cup.png
-│   │   │   └── workspace_vibe.png
-│   │   └── vite.svg
-│   ├── components/         # Modular layout components
-│   │   ├── Atmosphere.jsx  # Ambiance details
-│   │   ├── CTA.jsx         # Visist Us / Call-to-action
-│   │   ├── Footer.jsx      # Socials, contact info, hours
-│   │   ├── Hero.jsx        # Cinematic landing header
-│   │   ├── Menu.jsx        # Interactive filtered menu
-│   │   ├── Testimonials.jsx# Review sliders
-│   │   └── Workspace.jsx   # Coworking amenities
-│   ├── App.css             # Main styling rules
-│   ├── App.jsx             # Root layout & Scroll sync (Lenis + GSAP)
-│   ├── index.css           # Tailwind configuration & global classes
-│   └── main.jsx            # React mounting file
-├── index.html              # HTML shell
-├── package.json            # Dependencies & Scripts
-├── vite.config.js          # Vite compilation config
-└── README.md               # Documentation
-```
-
----
-
-## ⚙️ Getting Started & Setup
-
-Follow these steps to run the project locally on your machine:
-
-### 1. Prerequisites
-Ensure you have **Node.js** (v18 or higher) installed on your system.
-
-### 2. Installation
-Clone the repository and install the dependencies:
-```bash
-# Clone the repository
-git clone https://github.com/Dashersd/Lume.git
-
-# Navigate into the project folder
-cd "Lumé Café"
-
-# Install all npm dependencies
 npm install
-```
-
-### 3. Run Development Server
-Start the local server with hot reload:
-```bash
 npm run dev
 ```
-Open your browser and navigate to `http://localhost:5173`.
 
-### 4. Build for Production
-To bundle and optimize the project for a production release:
-```bash
-npm run build
-```
+## Production Verification
 
-### 5. Preview Production Build
-Test the production-ready build locally:
-```bash
-npm run preview
-```
-
-### 6. Linting
-Verify code consistency and quality check rules:
 ```bash
 npm run lint
+npm run build
+npm run preview
 ```
-
----
-
-## ☕ Contact & Location
-
-* **Opening Hours**: Monday - Sunday | 7:00 AM - 10:00 PM
-* **Location**: 456 Espresso Boulevard, Nomad District
-* **Repository**: [Github Page](https://github.com/Dashersd/Lume)
